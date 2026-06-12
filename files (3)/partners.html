@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Partners & Affiliates — NEXTIT Consult</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+<style>
+
+/* ═══ PARTNERS PAGE — EXTENDED STYLES ═══ */
+
+/* ── HERO ── */
+.partners-hero {
+  background: #07101c;
+}
+.partners-hero .hero-img img {
+  object-position: center;
+}
+
+/* ── INTRO STRIP ── */
+.intro-strip {
+  background: var(--ink-2);
+  padding: 64px 32px;
+  text-align: center;
+}
+.intro-strip p {
+  max-width: 720px;
+  margin: 0 auto;
+  font-size: 1.15rem;
+  color: rgba(255,255,255,.55);
+  font-weight: 300;
+  line-height: 1.9;
+}
+.intro-strip strong {
+  color: rgba(255,255,255,.85);
+  font-weight: 500;
+}
+
+/* ── SECTION DIVIDER ── */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 56px;
+}
+.section-divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.section-divider-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ── PARTNERS GRID ── */
+.partners-section {
+  padding: 100px 0 80px;
+  background: var(--white);
+}
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 0;
+}
+.partner-card {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .3s;
+  position: relative;
+  overflow: hidden;
+  background: var(--white);
+}
+.partner-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  opacity: 0;
+  transition: opacity .35s var(--ease);
+  background: linear-gradient(135deg, rgba(26,86,219,.03) 0%, transparent 60%);
+}
+.partner-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.09);
+  border-color: var(--line-2);
+}
+.partner-card:hover::after { opacity: 1; }
+.partner-logo-box {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: background .3s;
+}
+.partner-card:hover .partner-logo-box {
+  background: var(--accent-light);
+  border-color: rgba(26,86,219,.15);
+}
+.partner-logo-box svg {
+  color: var(--accent);
+  transition: transform .3s var(--ease);
+}
+.partner-card:hover .partner-logo-box svg {
+  transform: scale(1.1);
+}
+.partner-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.partner-desc {
+  font-size: .9rem;
+  color: var(--body);
+  line-height: 1.7;
+  flex: 1;
+}
+.partner-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-top: 4px;
+  transition: gap .25s var(--ease-2);
+}
+.partner-link:hover { gap: 10px; }
+.partner-link span { font-size: .75rem; }
+
+/* ── ASSOCIATIONS ── */
+.assoc-section {
+  padding: 80px 0 100px;
+  background: var(--surface);
+}
+.assoc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.assoc-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 36px 36px;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.assoc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,.07);
+}
+.assoc-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--white);
+}
+.badge-blue  { background: var(--accent); }
+.badge-dark  { background: var(--ink); }
+.badge-gold  { background: var(--gold); }
+.badge-teal  { background: #0d9488; }
+.assoc-body { flex: 1; }
+.assoc-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.assoc-desc {
+  font-size: .9rem;
+  color: var(--body);
+  line-height: 1.7;
+}
+.assoc-tag {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: .73rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 4px 12px;
+  border-radius: 100px;
+}
+
+/* ── CUSTOMERS ── */
+.customers-section {
+  padding: 100px 0;
+  background: var(--white);
+}
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 0;
+}
+.testimonial-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.09);
+}
+.quote-mark {
+  font-family: 'Instrument Serif', serif;
+  font-size: 5rem;
+  line-height: .6;
+  color: var(--accent);
+  opacity: .15;
+  position: absolute;
+  top: 24px;
+  right: 28px;
+}
+.testimonial-text {
+  font-size: .95rem;
+  color: var(--body);
+  line-height: 1.8;
+  flex: 1;
+  font-style: italic;
+}
+.testimonial-client {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.client-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.av-dark   { background: var(--ink); }
+.av-gold   { background: var(--gold); }
+.av-teal   { background: #0d9488; }
+.client-info strong {
+  display: block;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.client-info span {
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+/* LOGO STRIP */
+.logo-strip {
+  background: white;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 40px 32px;
+  overflow: hidden;
+  margin-top: 64px;
+}
+.logo-strip-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  animation: logoScroll 20s linear infinite;
+  width: max-content;
+}
+.logo-strip-track:hover { animation-play-state: paused; }
+@keyframes logoScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.logo-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 28px;
+  border-right: 1px solid var(--line);
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 500;
+  transition: color .25s;
+}
+
+.logo-pill img{
+  width: 100px;
+}
+.logo-pill:hover { color: var(--accent); }
+.logo-pill svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+/* ── COLLABORATIONS ── */
+.collab-section {
+  padding: 100px 0;
+  background: var(--ink);
+}
+.collab-section .label {
+  background: rgba(74,158,255,.12);
+  color: #7cb8ff;
+}
+.collab-section h2 { color: var(--white); }
+.collab-section .section-divider-line { background: rgba(255,255,255,.08); }
+.collab-section .section-divider-icon {
+  background: rgba(26,86,219,.25);
+  color: #7cb8ff;
+}
+.collab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.collab-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 20px;
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: background .3s, border-color .3s, transform .35s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.collab-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform .4s var(--ease);
+}
+.collab-card:hover { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); transform: translateY(-4px); }
+.collab-card:hover::before { transform: scaleY(1); }
+.collab-num {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 2.5rem;
+  color: rgba(255,255,255,.1);
+  line-height: 1;
+}
+.collab-card h4 {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,.9);
+  font-weight: 600;
+}
+.collab-card p {
+  font-size: .9rem;
+  color: rgba(255,255,255,.45);
+  line-height: 1.75;
+}
+.collab-outcome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .82rem;
+  font-weight: 500;
+  color: #7cb8ff;
+  margin-top: 4px;
+}
+.collab-outcome::before {
+  content: '';
+  width: 18px; height: 1px;
+  background: #7cb8ff;
+  flex-shrink: 0;
+}
+
+/* STATS ROW */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,.06);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 64px;
+}
+.stat-box {
+  background: rgba(255,255,255,.03);
+  padding: 40px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: background .3s;
+}
+.stat-box:hover { background: rgba(255,255,255,.06); }
+.stat-box strong {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 3rem;
+  color: var(--white);
+  line-height: 1;
+}
+.stat-box span {
+  font-size: .82rem;
+  color: rgba(255,255,255,.35);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-weight: 500;
+}
+
+/* ── AWARDS ── */
+.awards-section {
+  padding: 100px 0;
+  background: var(--white);
+}
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.award-card {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 40px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.award-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .5s var(--ease);
+}
+.award-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,.09); }
+.award-card:hover::before { transform: scaleX(1); }
+.award-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(201,168,76,.12), rgba(201,168,76,.05));
+  border: 1px solid rgba(201,168,76,.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+}
+.award-year {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(201,168,76,.1);
+  padding: 4px 12px;
+  border-radius: 100px;
+}
+.award-card h4 { color: var(--ink); font-size: 1rem; }
+.award-card p { font-size: .88rem; color: var(--muted); }
+
+/* ── JOIN CTA ── */
+.join-section {
+  background: linear-gradient(135deg, #07101c 0%, #0f2451 50%, #07101c 100%);
+  padding: 120px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.join-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.join-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.join-orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(26,86,219,.25) 0%, transparent 70%);
+  top: -150px; left: -100px;
+}
+.join-orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(201,168,76,.15) 0%, transparent 70%);
+  bottom: -100px; right: -80px;
+}
+.join-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.join-inner h2 { color: var(--white); }
+.join-inner em { color: #7cb8ff; }
+.join-inner p { color: rgba(255,255,255,.5); font-size: 1.05rem; max-width: 480px; }
+.join-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width: 1024px) {
+  .partners-grid { grid-template-columns: repeat(2, 1fr); }
+  .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+  .awards-grid { grid-template-columns: repeat(2, 1fr); }
+  .collab-grid { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+}
+@media(max-width: 768px) {
+  .assoc-grid { grid-template-columns: 1fr; }
+  .partners-grid { grid-template-columns: 1fr; }
+  .testimonial-grid { grid-template-columns: 1fr; }
+  .awards-grid { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .join-actions { flex-direction: column; align-items: center; }
+}
+@media(max-width: 480px) {
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .assoc-card { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" id="nav">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-ne">ne</span><span class="brand-x">x</span><span class="brand-tit">tit</span>
+      <span class="brand-dot"></span>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="services.html" class="nav-link">Services</a></li>
+      <li><a href="partners.html" class="nav-link active">Partners</a></li>
+      <li><a href="index.html#contact" class="nav-cta">Get In Touch <span class="cta-arrow">↗</span></a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menu">
+      <span class="b1"></span><span class="b2"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<header class="page-hero partners-hero">
+  <div class="hero-canvas">
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=1600&q=85" alt=""/>
+    <div class="hero-img-fade"></div>
+  </div>
+  <div class="page-hero-body">
+    <span class="label fade-up" style="--i:0">Collaboration &amp; Community</span>
+    <h1 class="fade-up" style="--i:1">Our Affiliates, Partners <em>&amp; Customers</em></h1>
+    <p class="fade-up" style="--i:2">At NEXTIT Ghana, collaboration is at the heart of our mission. We thrive by building strong relationships with trusted partners who share our vision.</p>
+  </div>
+</header>
+
+<!-- ═══ INTRO ═══ -->
+<div class="intro-strip">
+  <p>We thrive by building strong relationships with <strong>trusted partners</strong>, respected associations, and valued customers who share our vision of driving <strong>digital transformation across Ghana and Africa</strong>.</p>
+</div>
+
+<!-- ═══ PARTNERS ═══ -->
+<section class="partners-section" id="partners">
+  <div class="container">
+    <div class="section-divider reveal">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div class="section-divider-line"></div>
+    </div>
+    <div class="section-head reveal">
+      <span class="label">OUR PARTNERS</span>
+      <h2>Working Hand-in-Hand with <em>Industry Leaders</em></h2>
+      <p class="section-sub">We work alongside leading technology providers and service companies to deliver innovative solutions that empower businesses across Africa.</p>
+    </div>
+<!-- LOGO SCROLL STRIP -->
+    <div class="logo-strip reveal">
+      <div class="logo-strip-track">
+        <div class="logo-pill">
+          <!-- <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="16" height="16" rx="3"/></svg> -->
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5PupjZSy3MfqTR_-zdu1QoiKjawoT6QpT_A&s" alt="Resources and Manpower Ghana Limited"/>
+        </div>
+        <div class="logo-pill">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3DNJ0y_sZv5tD-0s2uacC5_-ygTHQCXP-yg&s" alt="North Tongu District Assembly"/>
+        </div>
+        <div class="logo-pill">
+          <img src="https://hrnetworkafrica.org/wp-content/uploads/2023/03/HR-Network-Africa-Logo2.png" alt="Agroprocessing experts"/>
+        </div>
+        <div class="logo-pill">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF3yX_x4atJWPpqDQTw68X91b58FScmnYuIw&s" alt="Prescott"/>
+        </div>
+        <div class="logo-pill">
+          <img src="https://zuzogp.com/assets/ZUZO%20LOGO%202_1763932128048-KdABJ2SK.png" alt="medisite Ghana"/>
+        </div>
+        <div class="logo-pill">
+          <img src="https://sherdilcloud.com/wp-content/uploads/2026/01/smarthcm.webp" alt="HealthLink Ghana"/>
+        </div>
+        <div class="logo-pill">
+          <img src="https://achievepayroll.com/wp-content/uploads/2021/04/achieve-payroll-logo-02-1-2.png" alt="Zuzo"/>
+        </div>
+        
+      </div>
+    </div>
+    <!-- <div class="partners-grid">
+
+      <div class="partner-card reveal" style="--ri:0">
+        <div class="partner-logo-box">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/><rect x="18" y="4" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/><rect x="4" y="18" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M23 18v10M18 23h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="partner-name">Odoo S.A.</div>
+        <p class="partner-desc">Supporting NextITGH as a certified implementation partner, delivering world-class ERP, CRM, and business management solutions across West Africa.</p>
+        <a href="#" class="partner-link">Visit website <span>→</span></a>
+      </div>
+
+      <div class="partner-card reveal" style="--ri:1">
+        <div class="partner-logo-box">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="2"/><path d="M16 8v8l5 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="partner-name">TechBridge Africa</div>
+        <p class="partner-desc">Partnering with NextITGH to bridge the digital divide by co-delivering affordable cloud infrastructure and IT support for SMEs across the continent.</p>
+        <a href="#" class="partner-link">Visit website <span>→</span></a>
+      </div>
+
+      <div class="partner-card reveal" style="--ri:2">
+        <div class="partner-logo-box">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 4l3 8h8l-6.5 5 2.5 8L16 20.5l-7 4.5 2.5-8L5 12h8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="partner-name">XYZ Tech Solutions</div>
+        <p class="partner-desc">Supporting NextITGH in delivering advanced IT infrastructure, network design, and cybersecurity services to enterprise clients across West Africa.</p>
+        <a href="#" class="partner-link">Visit website <span>→</span></a>
+      </div>
+
+      <div class="partner-card reveal" style="--ri:3">
+        <div class="partner-logo-box">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="8" width="24" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="M4 13h24M9 18h4M9 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="partner-name">PaySwitch Ghana</div>
+        <p class="partner-desc">Enabling NextITGH clients with secure, seamless digital payment integration — from mobile money to card processing — across all platforms.</p>
+        <a href="#" class="partner-link">Visit website <span>→</span></a>
+      </div>
+
+      <div class="partner-card reveal" style="--ri:4">
+        <div class="partner-logo-box">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M6 28V16M16 28V8M26 28V4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="partner-name">DataCore Analytics</div>
+        <p class="partner-desc">Collaborating with NextITGH to provide advanced business intelligence, data analytics, and performance reporting tools for our clients.</p>
+        <a href="#" class="partner-link">Visit website <span>→</span></a>
+      </div>
+
+      <div class="partner-card reveal" style="--ri:5">
+        <div class="partner-logo-box">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M28 16A12 12 0 114 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 4v12l7 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="partner-name">CloudNest Africa</div>
+        <p class="partner-desc">Providing cloud hosting, DevOps, and infrastructure management services that power NextITGH's digital solution deployments continent-wide.</p>
+        <a href="#" class="partner-link">Visit website <span>→</span></a>
+      </div>
+
+    </div> -->
+  </div>
+</section>
+
+<!-- ═══ ASSOCIATIONS ═══ -->
+<!-- <section class="assoc-section" id="associations">
+  <div class="container">
+    <div class="section-divider reveal">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+      </div>
+      <div class="section-divider-line"></div>
+    </div>
+    <div class="section-head reveal">
+      <span class="label">OUR ASSOCIATIONS</span>
+      <h2>Connected to Industry <em>Standards & Leadership</em></h2>
+      <p class="section-sub">As a proud member of professional associations, NextITGH stays connected to global standards, thought leadership, and a community committed to technology excellence.</p>
+    </div>
+    <div class="assoc-grid">
+
+      <div class="assoc-card reveal" style="--ri:0">
+        <div class="assoc-badge badge-blue">GI</div>
+        <div class="assoc-body">
+          <div class="assoc-name">Ghana IT Professionals Association</div>
+          <p class="assoc-desc">Partnering with NextITGH to advance technology excellence nationwide. Our membership drives continuous learning, ethical practice, and industry collaboration.</p>
+          <span class="assoc-tag">Member Since 2022</span>
+        </div>
+      </div>
+
+      <div class="assoc-card reveal" style="--ri:1">
+        <div class="assoc-badge badge-dark">AG</div>
+        <div class="assoc-body">
+          <div class="assoc-name">Association of Ghana Industries (AGI)</div>
+          <p class="assoc-desc">Our AGI membership connects NextITGH with Ghana's industrial heartbeat, enabling us to serve manufacturers and industrial clients with targeted digital solutions.</p>
+          <span class="assoc-tag">Member Since 2023</span>
+        </div>
+      </div>
+
+      <div class="assoc-card reveal" style="--ri:2">
+        <div class="assoc-badge badge-gold">GC</div>
+        <div class="assoc-body">
+          <div class="assoc-name">Ghana Chamber of Commerce & Industry</div>
+          <p class="assoc-desc">Membership strengthens our credibility and connects us to a network of business leaders, policymakers, and entrepreneurs shaping Ghana's commercial future.</p>
+          <span class="assoc-tag">Member Since 2022</span>
+        </div>
+      </div>
+
+      <div class="assoc-card reveal" style="--ri:3">
+        <div class="assoc-badge badge-teal">AT</div>
+        <div class="assoc-body">
+          <div class="assoc-name">Africa Tech Alliance</div>
+          <p class="assoc-desc">A pan-African network that positions NextITGH at the forefront of continental digital transformation, enabling cross-border partnerships and thought leadership opportunities.</p>
+          <span class="assoc-tag">Member Since 2024</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section> -->
+
+<!-- ═══ CUSTOMERS ═══ -->
+<section class="customers-section" id="customers">
+  <div class="container">
+    <div class="section-divider reveal">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      </div>
+      <div class="section-divider-line"></div>
+    </div>
+    <div class="section-head reveal">
+      <span class="label">OUR CUSTOMERS</span>
+      <h2>Celebrating the Businesses That <em>Trust Us</em></h2>
+      <p class="section-sub">Our customers are the reason we innovate. We celebrate their trust and showcase their success stories powered by NEXTIT solutions.</p>
+    </div>
+
+
+    <!-- LOGO SCROLL STRIP -->
+    <div class="logo-strip reveal">
+      <div class="logo-strip-track">
+        <div class="logo-pill">
+          <!-- <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="16" height="16" rx="3"/></svg> -->
+          <img src="randm.png" alt="Resources and Manpower Ghana Limited"/>
+        </div>
+        <div class="logo-pill">
+          <img src="district.png" alt="North Tongu District Assembly"/>
+        </div>
+        <div class="logo-pill">
+          <img src="agr.png" alt="Agroprocessing experts"/>
+        </div>
+        <div class="logo-pill">
+          <img src="prescott.png" alt="Prescott"/>
+        </div>
+        <div class="logo-pill">
+          <img src="medisite.png" alt="medisite Ghana"/>
+        </div>
+        <div class="logo-pill">
+          <img src="healthlink.png" alt="HealthLink Ghana"/>
+        </div>
+        <div class="logo-pill">
+          <img src="zuzo.png" alt="Zuzo"/>
+        </div>
+        <div class="logo-pill">
+          <img src="bait.png" alt="Bait"/>
+        </div>
+        <div class="logo-pill">
+          <img src="idealmarket.png" alt="Ideal Market"/>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COLLABORATIONS ═══ -->
+<!-- <section class="collab-section" id="collaborations">
+  <div class="container">
+    <div class="section-divider reveal" style="--line-color:rgba(255,255,255,.08)">
+      <div class="section-divider-line" style="background:rgba(255,255,255,.08)"></div>
+      <div class="section-divider-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V12M12 12L8 16M12 12l4 4M2 12h4M18 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>
+      </div>
+      <div class="section-divider-line" style="background:rgba(255,255,255,.08)"></div>
+    </div>
+    <div class="section-head reveal">
+      <span class="label" style="background:rgba(74,158,255,.12);color:#7cb8ff">COLLABORATIONS & PROJECTS</span>
+      <h2 style="color:var(--white)">Transformative Projects That <em>Make a Difference</em></h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.45)">Together with our affiliates, we deliver joint ventures and co-branded initiatives that transform communities and industries across Ghana and Africa.</p>
+    </div>
+
+    <div class="collab-grid">
+      <div class="collab-card reveal" style="--ri:0">
+        <div class="collab-num">01</div>
+        <h4>SME Cloud Rollout — DEF Solutions Partnership</h4>
+        <p>Partnered with DEF Solutions to roll out cloud-based services for over 120 SMEs across Ghana, providing affordable infrastructure, training, and ongoing technical support.</p>
+        <div class="collab-outcome">Reached 120+ SMEs across 5 regions</div>
+      </div>
+      <div class="collab-card reveal" style="--ri:1">
+        <div class="collab-num">02</div>
+        <h4>Digital Finance Initiative — ABC Bank Co-venture</h4>
+        <p>A joint initiative with ABC Bank to digitize financial workflows for community businesses — integrating mobile payments, loan management, and financial reporting tools.</p>
+        <div class="collab-outcome">40% reduction in processing time</div>
+      </div>
+      <div class="collab-card reveal" style="--ri:2">
+        <div class="collab-num">03</div>
+        <h4>HR & Payroll Outsourcing — GIPA Joint Program</h4>
+        <p>Co-developed with Ghana IT Professionals Association, this program provides certified HR and payroll management outsourcing to growing tech companies in Accra.</p>
+        <div class="collab-outcome">50+ companies enrolled</div>
+      </div>
+      <div class="collab-card reveal" style="--ri:3">
+        <div class="collab-num">04</div>
+        <h4>Pan-Africa ERP Expansion — TechBridge Alliance</h4>
+        <p>Working with TechBridge Africa to expand Odoo ERP deployment across Nigeria, Côte d'Ivoire, and Kenya — bringing NEXTIT's bundled consulting model to new markets.</p>
+        <div class="collab-outcome">3 new markets entered in 2024</div>
+      </div>
+    </div>
+
+    <div class="stats-row reveal">
+      <div class="stat-box">
+        <strong>120+</strong>
+        <span>SMEs Served</span>
+      </div>
+      <div class="stat-box">
+        <strong>6+</strong>
+        <span>Active Projects</span>
+      </div>
+      <div class="stat-box">
+        <strong>4</strong>
+        <span>Countries Reached</span>
+      </div>
+      <div class="stat-box">
+        <strong>98%</strong>
+        <span>Client Satisfaction</span>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<!-- ═══ AWARDS ═══ -->
+<!-- <section class="awards-section" id="recognition">
+  <div class="container">
+    <div class="section-divider reveal">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      </div>
+      <div class="section-divider-line"></div>
+    </div>
+    <div class="section-head centered reveal">
+      <span class="label">RECOGNITION & AWARDS</span>
+      <h2>Our Partnerships Have Earned <em>Industry Recognition</em></h2>
+      <p class="section-sub">Certifications, awards, and endorsements that reflect our commitment to excellence and the trust of our partners and clients.</p>
+    </div>
+    <div class="awards-grid">
+
+      <div class="award-card reveal" style="--ri:0">
+        <div class="award-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 4l2.8 8.2H27L20.1 17l2.7 8.2L16 20.5l-6.8 4.7 2.7-8.2L5 12.2h8.2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="award-year">2025</span>
+        <h4>Best IT Solutions Provider</h4>
+        <p>Awarded by the Ghana Tech Awards for outstanding delivery of enterprise IT solutions to SMEs and growing businesses.</p>
+      </div>
+
+      <div class="award-card reveal" style="--ri:1">
+        <div class="award-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="12" r="8" stroke="currentColor" stroke-width="2"/><path d="M10.5 20l-3 8M21.5 20l3 8M10 28h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <span class="award-year">2024</span>
+        <h4>Digital Transformation Excellence</h4>
+        <p>Recognised by the Association of Ghana Industries for measurable digital impact delivered to Ghanaian businesses through innovative bundled services.</p>
+      </div>
+
+      <div class="award-card reveal" style="--ri:2">
+        <div class="award-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 4v24M6 10h20M4 22h24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="8" y="4" width="16" height="24" rx="2" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <span class="award-year">2024</span>
+        <h4>Top SME Empowerment Partner</h4>
+        <p>Certified by the Africa Tech Alliance for leadership in making enterprise-grade technology accessible and affordable to small and growing businesses.</p>
+      </div>
+
+      <div class="award-card reveal" style="--ri:3">
+        <div class="award-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M6 28V16M16 28V4M26 28V12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        <span class="award-year">2023</span>
+        <h4>Fastest Growing Tech Consultancy</h4>
+        <p>Named Ghana's fastest growing IT consultancy firm by the Ghana Chamber of Commerce, reflecting our exponential client growth and market expansion.</p>
+      </div>
+
+      <div class="award-card reveal" style="--ri:4">
+        <div class="award-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2"/><path d="M10 16l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="award-year">2023</span>
+        <h4>Odoo Certified Implementation Partner</h4>
+        <p>Officially certified by Odoo S.A. as an authorised implementation partner — validating our technical expertise in ERP deployment and business process integration.</p>
+      </div>
+
+      <div class="award-card reveal" style="--ri:5">
+        <div class="award-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 4l4 8 8 1.2-6 5.8 1.4 8.2L16 23l-7.4 4.2 1.4-8.2-6-5.8 8-1.2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="award-year">2022</span>
+        <h4>Innovation in Business Technology</h4>
+        <p>Recognised at the Ghana IT Professionals Association annual summit for pioneering the bundled professional services model in the West African market.</p>
+      </div>
+
+    </div>
+  </div>
+</section> -->
+
+<!-- ═══ JOIN CTA ═══ -->
+<section class="join-section" id="join">
+  <div class="join-orb join-orb-1"></div>
+  <div class="join-orb join-orb-2"></div>
+  <div class="join-inner reveal">
+    <span class="label" style="background:rgba(74,158,255,.12);color:#7cb8ff">JOIN OUR NETWORK</span>
+    <h2>Be Part of the NEXTIT <em>Community</em></h2>
+    <p>Be part of the NextITGH community of affiliates, partners, and customers. Together, we can achieve more and shape the future of technology in Ghana and beyond.</p>
+    <div class="join-actions">
+      <a href="index.html#contact" class="pill-btn primary large">Become an Affiliate Today <span>↗</span></a>
+      <a href="services.html" class="pill-btn ghost">Explore Our Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer" id="contact">
+  <div class="footer-top">
+    <div class="footer-brand-col">
+      <a href="index.html" class="brand footer-brand-logo">
+        <span class="brand-ne">ne</span><span class="brand-x">x</span><span class="brand-tit">tit</span><span class="brand-dot"></span>
+      </a>
+      <p>Whether you're restructuring, scaling, or simply trying to stabilize your operations, NEXTIT CONSULT is your trusted partner in transformation. With us, you gain more than a service — you gain a team committed to your growth.</p>
+    </div>
+    <div class="footer-links-col">
+      <strong>Navigation</strong>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a href="partners.html">Partners</a>
+    </div>
+    <div class="footer-links-col">
+      <strong>Partners</strong>
+      <a href="#partners">Our Partners</a>
+      <a href="#associations">Associations</a>
+      <a href="#customers">Customers</a>
+      <a href="#join">Join Network</a>
+    </div>
+    <div class="footer-contact-col">
+      <strong>Contact Us</strong>
+      <a href="https://wa.me/233553803106" class="footer-contact-item">
+        <svg class="fc-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a9.79 9.79 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        +233 55 380 3106
+      </a>
+      <a href="tel:+233553803106" class="footer-contact-item">
+        <svg class="fc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.72A2 2 0 012 0h3a2 2 0 012 1.72 19.09 19.09 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +233 55 380 3106
+      </a>
+      <a href="mailto:info@nextitgh.com" class="footer-contact-item">
+        <svg class="fc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        info@nextitgh.com
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 NEXTIT Consult Ghana. All rights reserved.</p>
+    <p>Empowering African Businesses.</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
